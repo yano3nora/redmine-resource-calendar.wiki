@@ -1,4 +1,4 @@
-## props
+## Props
 - data-users: Redmine 上の対象ユーザ ID の JSON 配列
 - data-url: ホスト Redmine の URL
 - data-api-key: Redmine の REST API アクセスキー
