@@ -6,5 +6,5 @@
 
 ## Specifications
 ### Tickets
-- 期日未設定を無視
+- 当該週 week の最終日 end より開始日 start_date が過去で、開始日 start より期日 due_date が未来のチケットを集計
 - 予定工数 estimated_hours が NULL のとき、チケット開始日 start_date ～ チケット期日 due_date までの日数差分 x 稼働時間 workload を予定工数とする
