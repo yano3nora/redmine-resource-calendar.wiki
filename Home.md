@@ -25,6 +25,9 @@ Redmine 上のチケットと計上された作業時間から、各ユーザの
 
 
 ## Specifications
+### Installation
+dist ディレクトリの index.html を参照してください。
+
 ### Props
 - data-users: Redmine 上の対象ユーザ ID の JSON 配列
 - data-url: ホスト Redmine の URL
