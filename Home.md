@@ -1,10 +1,30 @@
-## Props
+## Overview
+Redmine 上のチケットと計上された作業時間から、各ユーザのリソース予実をカレンダー形式で表示する React コンポーネントです。Redmine からのデータ取得に REST API を利用しています。
+
+### Plans
+- 各ユーザの以下全条件に合致する「当該週の稼働対象チケット」より「当該週の稼働予定工数」の合計を表示
+    - 開始日が当該週末より過去である
+    - 期日が当該週頭より未来である
+- 各チケットの「当該週の稼働予定工数」の算出方法は以下
+    - 予定工数と開始日・期日か各日平均稼働予定工数を算出
+    - 当該週頭〜期日の差から、当該週内稼働日数を算出
+    - 上記の各日平均稼働予定工数と当該週内稼働日数の積をとる
+    - 予定工数が定められていない場合、開始日〜期日の日数差と人日 ( workload : 8 ) の積を予定工数とする
+    - 日数の演算時に休日 ( 週休二日 ) を考慮する
+
+### Acts
+各ユーザの当該週内の全「作業時間」登録を集計し表示する。
+
+### Tickets
+上記した Plans と Acts の対象チケットが全て表示される。
+
+
+---
+
+
+## Specifications
+### Props
 - data-users: Redmine 上の対象ユーザ ID の JSON 配列
 - data-url: ホスト Redmine の URL
 - data-api-key: Redmine の REST API アクセスキー
 - data-workload: 1 人日の稼働時間 ( 週休は 2 日固定 )
-
-## Specifications
-### Tickets
-- 当該週 week の最終日 end より開始日 start_date が過去で、開始日 start より期日 due_date が未来のチケットを集計
-- 予定工数 estimated_hours が NULL のとき、チケット開始日 start_date ～ チケット期日 due_date までの日数差分 x 稼働時間 workload を予定工数とする
